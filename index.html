@@ -6,6 +6,15 @@
 <meta name="theme-color" content="#23264F">
 <meta name="description" content="A cash flow game for founders. EIE Module M9, Finance for Startups. Centre for Innovation and Entrepreneurship, PES University.">
 <title>Can You Keep the Lights On? | EIE M9</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2323264F'/%3E%3Ccircle cx='32' cy='28' r='14' fill='%23E8740E'/%3E%3Crect x='25' y='44' width='14' height='8' rx='2' fill='%23F7F5EF'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Can You Keep the Lights On?">
+<meta property="og:description" content="Run three student startups for six months each and find out why startups die from running out of cash, not from being unprofitable.">
+<meta property="og:url" content="https://eie-material.github.io/keep-the-lights-on/">
+<meta property="og:image" content="https://eie-material.github.io/keep-the-lights-on/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root {
   --navy: #23264F; --navy-deep: #14163A; --navy-mid: #2C2F6B;
@@ -346,7 +355,7 @@ const TERMS = {
   cogs: ['COGS', 'Cost of goods sold: the direct cost of making the things you actually sold. Unsold stock isn\'t counted.'],
   gross: ['Gross profit', 'Revenue minus COGS. What each sale leaves you before rent, salaries and marketing.'],
   opex: ['Operating expenses', 'The cost of keeping the company running: rent, salaries, marketing.'],
-  net: ['Net profit', 'What is left after every cost. This is the profit on your P&L, and it isn\'t the same as cash.'],
+  net: ['Net profit', 'What\'s left after every cost. This is the profit on your P&L, and it isn\'t the same as cash.'],
   pl: ['P&L', 'Profit and Loss statement, also called the income statement. It answers: are we making money?'],
   cashflow: ['Cash flow', 'Money actually moving in and out of your bank account. It answers: can we pay our bills?'],
   breakeven: ['Break-even', 'The point where your profits have paid back all your fixed costs. Before it, you\'re still paying for the start.'],
@@ -364,7 +373,7 @@ const TERMS = {
   churn: ['Churn', 'The share of customers who leave every month.'],
   mrr: ['MRR', 'Monthly recurring revenue: what your subscribers pay you every month.'],
   capex: ['Capex', 'Money spent on things that last for years, like a kitchen or a van. It leaves your bank now but isn\'t a cost on this month\'s P&L.'],
-  balance: ['Balance sheet', 'A snapshot of what the company owns (assets), what it owes (liabilities) and what is left for the owners (equity).'],
+  balance: ['Balance sheet', 'A snapshot of what the company owns (assets), what it owes (liabilities) and what\'s left for the owners (equity).'],
   loan: ['Loan', 'Borrowed money. You keep full ownership, but you pay interest and must repay it whatever happens.'],
   investor: ['Equity funding', 'Money from an investor in exchange for a share of the company. No repayments, but you own less forever.']
 };
@@ -495,7 +504,7 @@ const STUFONE = {
     return [['Phones sold', num(s.unitsSold), `Out of ${num(s.unitsMade)} made. The plan was 1,000 in 6 months.`],
       [T('breakeven', 'Break-even point'), margin > 0 ? 'about ' + num(Math.round(1100000 / margin / 10) * 10) + ' phones' : 'never', margin > 0 ? 'Phones you must sell at your price and costs to pay back design, prototype and 6 months of running costs.' : 'Your price didn\'t cover the making cost.']];
   },
-  overLine: s => (shownProfit(s)[1] > 0 ? CLASSIC : 'Your bank account is empty. Without cash you can\'t pay the factory, rent or salaries, so the company stops. \'Ran out of cash\' is the #2 reason startups fail.'),
+  overLine: s => (shownProfit(s)[1] > 0 ? CLASSIC : 'Your bank account is empty. Without cash you can\'t pay the factory, rent or salaries, so the company stops. \'Ran out of cash\' is one of the most common reasons startups fail.'),
   lessons: [
     '<b>Profit isn\'t cash.</b> Stufone can be profitable on paper and still go broke, because the factory is paid long before customers pay you.',
     '<b>The cheapest batch isn\'t the cheapest decision.</b> Rs 10,000 a phone looks smart, but it needs Rs 1 Cr before you sell anything.',
@@ -523,7 +532,7 @@ const STUFONE = {
   }
 };
 const sumDemand = d => d.direct + d.retail;
-const CLASSIC = 'Your P&L says you made a profit. Your bank account says you\'re dead. This is why \'ran out of cash\' is the #2 reason startups fail.';
+const CLASSIC = 'Your P&L says you made a profit. Your bank account says you\'re dead. This is why \'ran out of cash\' is one of the most common reasons startups fail.';
 
 const CRAM = {
   id: 'cramcloud', name: 'CramCloud', kind: 'Subscription app', icon: 'cloud', accent: '#2A6FDB',
@@ -756,7 +765,7 @@ const DABBA = {
   },
   balance(s) {
     return {
-      assets: [['Cash in bank', s.cash], ['Kitchen equipment and van', s.equipment]],
+      assets: [['Cash in bank', s.cash], [s.van ? 'Kitchen equipment and van' : 'Kitchen equipment', s.equipment]],
       liabilities: [[`Supplier bill due (${T('payable', 'payables')})`, s.payable], [`Meals already paid for (${T('deferred', 'customer advances')})`, s.deferred], ['Bank loan', s.loan]]
     };
   },
@@ -1175,7 +1184,7 @@ screens.report = () => {
     [T('opex'), '-' + short(opex), t.setup ? `${short(t.opex)} of running costs, plus the ${short(t.setup)} you spent before launch.` : 'Rent, salaries, marketing and other running costs.'],
     ...(t.int ? [['Loan interest', '-' + short(t.int), 'The price of borrowing.']] : []),
     [T('net'), `<span class="${cls(net)}">${plus(net)}</span>`, net > 0 ? 'Your profit on paper after every cost.' : 'On paper you haven\'t earned back your costs yet.', 1],
-    ['Cash in bank', `<span class="${cls(S.cash)}">${short(S.cash)}</span>`, S.cash < 0 ? 'Below zero: you could not pay your bills, so the company stopped.' : 'The money you can actually spend today.', 1],
+    ['Cash in bank', `<span class="${cls(S.cash)}">${short(S.cash)}</span>`, S.cash < 0 ? 'Below zero: you couldn\'t pay your bills, so the company stopped.' : 'The money you can actually spend today.', 1],
     ['Ownership left', pctTxt(S.own), S.own > 99.5 ? 'You still own all of it.' : `Investors own ${pctTxt(100 - S.own)}. That's ${T('dilution', 'dilution')}.`, 1],
     ...CO.extra(S)
   ];
