@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#23264F">
 <meta name="description" content="A cash flow game for founders. EIE Module M9, Finance for Startups. Centre for Innovation and Entrepreneurship, PES University.">
@@ -21,13 +22,14 @@
   --orange: #E8740E; --orange-soft: #F2913D; --amber: #F4A23D;
   --paper: #FFFFFF; --paper-alt: #F7F5EF; --tint: #EEF0F8; --tint2: #E5E8F4;
   --ink: #23264F; --muted: #62668A; --line: #D8DBEC;
-  --good: #1F8A5B; --good-soft: #E4F3EB; --bad: #C62828; --bad-soft: #FBEAEA; --warn-soft: #FDF1E4;
+  --good: #18774E; --good-soft: #E4F3EB; --bad: #C62828; --bad-soft: #FBEAEA; --warn-soft: #FDF1E4;
   --cash: #2A6FDB; --profit: #E8740E;
-  --accent: var(--orange);
+  --accent: var(--orange); --orange-ink: #B05407; --accent-ink: var(--orange-ink);
   --radius: 14px;
   --shadow: 0 1px 2px rgba(20, 22, 58, .06), 0 8px 24px rgba(20, 22, 58, .06);
 }
 * { box-sizing: border-box; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 html, body { margin: 0; }
 body {
   background: var(--paper-alt); color: var(--ink);
@@ -75,7 +77,7 @@ body.dark .modlabel { color: #fff; }
 
 .screen { animation: rise .35s ease; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 6px; }
 h1 { font-size: 48px; line-height: 1.04; margin: 0 0 14px; letter-spacing: -.015em; }
 h2 { font-size: 30px; line-height: 1.12; margin: 0 0 10px; letter-spacing: -.01em; }
 h3 { font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 28px 0 10px; }
@@ -122,7 +124,8 @@ p { margin: 0 0 12px; }
 
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
-.panel h4 { margin: 0; font-size: 17px; }
+.panel h4, .panel h3 { margin: 0; font-size: 17px; }
+.panel h3, .co h3 { font-weight: 700; letter-spacing: normal; text-transform: none; color: inherit; line-height: 1.25; }
 .panel .sub { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
 .panel.pl { border-top: 4px solid var(--profit); }
 .panel.cf { border-top: 4px solid var(--cash); }
@@ -155,9 +158,9 @@ p { margin: 0 0 12px; }
 .companies { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .co { text-align: left; cursor: pointer; background: var(--paper); border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; transition: transform .15s, box-shadow .15s; }
 .co .icon svg { width: 46px; height: 46px; }
-.co h4 { margin: 0; font-size: 26px; }
+.co h3 { margin: 0; font-size: 26px; }
 .co .kind { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.co .shape { font-weight: 700; color: var(--c); }
+.co .shape { font-weight: 700; color: var(--ci); }
 .co .mini { width: 100%; height: 54px; }
 .co .diff { font-size: 14px; color: var(--muted); }
 .co .best { font-size: 14px; font-weight: 700; border-radius: 8px; padding: 5px 9px; background: var(--tint); margin-top: auto; }
@@ -190,7 +193,7 @@ p { margin: 0 0 12px; }
 .verdict p { color: #d4d6ee; margin: 0; }
 .verdict .eyebrow { color: var(--orange-soft); }
 .badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .2); border-radius: 99px; padding: 6px 14px 6px 6px; font-size: 16px; color: #fff; }
-.badge b { background: var(--orange); border-radius: 99px; padding: 2px 10px; }
+.badge b { background: var(--orange-ink); border-radius: 99px; padding: 2px 10px; }
 .coin-rain { position: fixed; top: -80px; z-index: 2; opacity: .55; pointer-events: none; animation: fall var(--t, 2.6s) ease-in forwards; }
 @keyframes fall { to { transform: translateY(calc(100vh + 120px)) rotate(var(--spin, 360deg)); } }
 .progress { display: inline-block; font-weight: 700; color: var(--navy); background: var(--tint); border-radius: 99px; padding: 5px 12px; font-size: 15px; margin-bottom: 14px; }
@@ -226,7 +229,7 @@ p { margin: 0 0 12px; }
 .node.root { background: var(--navy); color: #fff; border-color: var(--navy); width: 150px; }
 .node.root .w { color: #c9cbe6; }
 .node.mine { border: 2px solid var(--orange); box-shadow: 0 0 0 3px rgba(232, 116, 14, .15); }
-.node .you { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .12em; background: var(--orange); color: #fff; border-radius: 5px; padding: 1px 6px; margin-bottom: 3px; }
+.node .you { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .12em; background: var(--orange-ink); color: #fff; border-radius: 5px; padding: 1px 6px; margin-bottom: 3px; }
 .leaf { border-left: 5px solid var(--good); width: 206px; }
 .leaf.dead { border-left-color: var(--bad); }
 .leaf .res { font-weight: 700; display: block; }
@@ -304,7 +307,7 @@ body.dark footer { color: #8f93bd; }
 </head>
 <body>
 <div id="bg" aria-hidden="true"></div>
-<div class="hud" id="hud" hidden>
+<header class="hud" id="hud" hidden>
   <div class="wrap">
     <div class="hud-top">
       <div class="chip" id="hud-co"></div>
@@ -319,10 +322,10 @@ body.dark footer { color: #8f93bd; }
       <div class="bar"><div class="bar-fill" id="hud-bar"></div></div>
     </div>
   </div>
-</div>
+</header>
 <main class="wrap" id="app"></main>
 <footer>EIE M9 - Finance for Startups | CIE, PES University</footer>
-<div id="pop" role="dialog" aria-live="polite"><button type="button" data-close aria-label="Close"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M4 4l12 12M16 4L4 16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button><b></b><span></span></div>
+<div id="pop" role="dialog" aria-live="polite" aria-labelledby="pop-title"><button type="button" data-close aria-label="Close"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M4 4l12 12M16 4L4 16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button><b id="pop-title"></b><span></span></div>
 
 <script>
 const MONTHS = 6;
@@ -389,7 +392,7 @@ const NOTE_SVG = c => `<svg viewBox="0 0 120 64"><rect x="2" y="2" width="116" h
 const COIN_SVG = c => `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="${c}"/><circle cx="32" cy="32" r="23" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"/><text x="32" y="39" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" font-family="Arial">Rs</text></svg>`;
 
 const STUFONE = {
-  id: 'stufone', name: 'Stufone', kind: 'Hardware', icon: 'phone', accent: '#E8740E',
+  id: 'stufone', name: 'Stufone', kind: 'Hardware', icon: 'phone', accent: '#E8740E', ink: '#B05407',
   tagline: 'A tough, affordable phone built for students.',
   shape: 'Pay first, get paid later', difficulty: 'The classic trap',
   blurb: 'You pay the factory before a single phone sells, and a big retailer wants to pay you two months late.',
@@ -535,7 +538,7 @@ const sumDemand = d => d.direct + d.retail;
 const CLASSIC = 'Your P&L says you made a profit. Your bank account says you\'re dead. This is why \'ran out of cash\' is one of the most common reasons startups fail.';
 
 const CRAM = {
-  id: 'cramcloud', name: 'CramCloud', kind: 'Subscription app', icon: 'cloud', accent: '#2A6FDB',
+  id: 'cramcloud', name: 'CramCloud', kind: 'Subscription app', icon: 'cloud', accent: '#2A6FDB', ink: '#2563C9',
   tagline: 'Exam notes, flashcards and past papers for Rs 149 a month.',
   shape: 'Spend to grow, earn it back slowly', difficulty: 'Growth vs runway',
   blurb: 'Every new user costs marketing money today but pays you only Rs 149 a month. Grow fast and you burn fast.',
@@ -673,7 +676,7 @@ const CRAM = {
 };
 
 const DABBA = {
-  id: 'dabbadrop', name: 'DabbaDrop', kind: 'Food service', icon: 'tiffin', accent: '#1F8A5B',
+  id: 'dabbadrop', name: 'DabbaDrop', kind: 'Food service', icon: 'tiffin', accent: '#1F8A5B', ink: '#18774E',
   tagline: 'Home-style lunch tiffins delivered to hostels.',
   shape: 'Get paid first, pay later', difficulty: 'Money that isn\'t yours',
   blurb: 'Students pay you in advance and your supplier waits 30 days. Your bank looks rich. Is that money really yours?',
@@ -890,7 +893,18 @@ function saveResult(s) {
     localStorage.setItem('kto-results', JSON.stringify(all));
   } catch (e) { /* private mode can block storage */ }
 }
-function loadResults() { try { return JSON.parse(localStorage.getItem('kto-results') || '{}'); } catch (e) { return {}; } }
+function loadResults() {
+  // every eie-material Pages site shares this origin's storage, so keep only clean numbers
+  const out = {};
+  try {
+    const all = JSON.parse(localStorage.getItem('kto-results') || '{}');
+    for (const co of COMPANIES) {
+      const r = all && all[co.id];
+      if (r && Number.isFinite(r.score) && Number.isFinite(r.cash)) out[co.id] = { score: r.score, won: r.won === true, month: Math.round(r.month) || 0, cash: r.cash };
+    }
+  } catch (e) { /* private mode or bad data */ }
+  return out;
+}
 
 let lockUntil = 0;
 function go(screen) { ui.screen = screen; render(); window.scrollTo(0, 0); lockUntil = performance.now() + 350; }
@@ -904,6 +918,7 @@ function renderHud() {
   document.getElementById('hud').hidden = !playing;
   document.body.classList.toggle('dark', ui.screen === 'title');
   document.documentElement.style.setProperty('--accent', CO ? CO.accent : '#E8740E');
+  document.documentElement.style.setProperty('--accent-ink', CO ? CO.ink : '#B05407');
   if (!playing) return;
   document.getElementById('hud-co').innerHTML = ICON[CO.icon](CO.accent) + `<span>${CO.name}</span>`;
   const closed = S.last ? S.last.m : 0;
@@ -943,7 +958,7 @@ screens.title = () => `
   <div class="screen hero">
     <p class="eyebrow">Finance for Startups | A cash flow game</p>
     <h1>Can You Keep<br>the <span>Lights On?</span></h1>
-    <p class="lead">Startups rarely die because they are unprofitable. They die because they <b style="color:#fff">run out of cash</b>. Run three student startups for six months each and find out why.</p>
+    <p class="lead">Startups rarely die because they're unprofitable. They die because they <b style="color:#fff">run out of cash</b>. Run three student startups for six months each and find out why.</p>
     <div class="pillrow"><span class="pill">3 startups</span><span class="pill">6 months each</span><span class="pill">About 5 minutes a game</span><span class="pill">Works offline</span></div>
     <div class="actions"><button class="btn" data-act="hub">Start playing</button></div>
     <div class="how">
@@ -970,10 +985,10 @@ screens.hub = () => {
     <div class="companies">
       ${COMPANIES.map(co => {
         const r = res[co.id];
-        return `<button class="co" style="--c:${co.accent}" data-act="pick" data-val="${co.id}">
+        return `<button class="co" style="--c:${co.accent};--ci:${co.ink}" data-act="pick" data-val="${co.id}">
           <span class="icon">${ICON[co.icon](co.accent)}</span>
           <span class="kind">${co.kind}</span>
-          <h4>${co.name}</h4>
+          <h3>${co.name}</h3>
           <span>${co.tagline}</span>
           <span class="shape">${co.shape}</span>
           ${miniChart(co.mini)}
@@ -1085,9 +1100,9 @@ screens.result = () => {
     <p class="eyebrow">Month ${L.m} results</p>
     <h2>${L.head}</h2>
     <div class="grid2">
-      <div class="panel pl"><h4>${T('pl', 'Profit and Loss')} (on paper)</h4><div class="sub">What you earned this month</div>
+      <div class="panel pl"><h3>${T('pl', 'Profit and Loss')} (on paper)</h3><div class="sub">What you earned this month</div>
         <table class="rows">${L.pl.filter(x => x[2] !== 0).map(row).join('')}<tr class="total"><td>${T('net', 'Net profit')}</td><td class="${cls(L.profit)}">${plus(L.profit)}</td></tr></table></div>
-      <div class="panel cf"><h4>${T('cashflow', 'Cash flow')} (your bank)</h4><div class="sub">Money that actually moved</div>
+      <div class="panel cf"><h3>${T('cashflow', 'Cash flow')} (your bank)</h3><div class="sub">Money that actually moved</div>
         <table class="rows">${L.cash.filter(x => x[1] !== 0).map(row).join('')}<tr class="total"><td>Change in cash</td><td class="${cls(L.change)}">${plus(L.change)}</td></tr></table></div>
     </div>
     ${insight(L)}
@@ -1239,7 +1254,7 @@ screens.report = () => {
 
 function render() {
   renderHud();
-  app.innerHTML = screens[ui.screen]();
+  app.innerHTML = (ui.screen === 'title' ? '' : '<h1 class="sr-only">Can You Keep the Lights On?</h1>') + screens[ui.screen]();
 }
 
 function startMonth() {
